@@ -2,6 +2,7 @@ package com.unpri.charactermanager.view;
 
 import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterManager;
+import com.unpri.charactermanager.model.CharacterType;
 
 import javax.swing.*;
 import java.awt.*;
@@ -10,25 +11,39 @@ import java.util.ArrayList;
 public class MainWindow extends JFrame {
 
     private CharacterManager manager;
-    private JPanel characterPanel;
+
+    private JPanel characterGrid;
+
+    private JLabel totalLabel;
     private JLabel averageLabel;
+    private JLabel strongestLabel;
+    private JLabel statusLabel;
 
     public MainWindow(CharacterManager manager) {
 
         this.manager = manager;
 
-        setTitle("Character Manager v0.4");
+        setTitle("Character Manager v0.5");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        // Panel utama
+        // PANEL UTAMA
         JPanel mainPanel = new JPanel(
-            new BorderLayout(10, 10)
+            new BorderLayout(12, 12)
         );
 
         mainPanel.setBackground(AppTheme.BACKGROUND);
         mainPanel.setBorder(AppTheme.MAIN_BORDER);
 
-        // Judul aplikasi
+        // =================================
+        // NORTH: HEADER DAN STATISTIK
+        // =================================
+
+        JPanel headerPanel = new JPanel(
+            new BorderLayout(5, 10)
+        );
+
+        headerPanel.setBackground(AppTheme.BACKGROUND);
+
         JLabel titleLabel = new JLabel(
             "CHARACTER MANAGER",
             SwingConstants.CENTER
@@ -39,38 +54,25 @@ public class MainWindow extends JFrame {
         titleLabel.setOpaque(true);
         titleLabel.setBackground(AppTheme.BACKGROUND);
 
-        // Panel daftar karakter
-        characterPanel = new JPanel();
-
-        characterPanel.setLayout(
-            new BoxLayout(
-                characterPanel,
-                BoxLayout.Y_AXIS
-            )
+        // Panel statistik tambahan GridLayout 2x2
+        JPanel statsPanel = new JPanel(
+            new GridLayout(2, 2, 8, 5)
         );
 
-        characterPanel.setBackground(AppTheme.BACKGROUND);
+        statsPanel.setBackground(AppTheme.BACKGROUND);
 
-        JScrollPane scrollPane =
-            new JScrollPane(characterPanel);
+        totalLabel = new JLabel();
+        averageLabel = new JLabel();
+        strongestLabel = new JLabel();
 
-        scrollPane.setBorder(null);
-        scrollPane.getViewport().setBackground(
-            AppTheme.BACKGROUND
-        );
-
-        // Statistik rata-rata level
-        averageLabel = new JLabel(
-            "",
-            SwingConstants.CENTER
-        );
-
+        totalLabel.setFont(AppTheme.BOLD_FONT);
         averageLabel.setFont(AppTheme.BOLD_FONT);
-        averageLabel.setForeground(AppTheme.TEXT_COLOR);
-        averageLabel.setBackground(AppTheme.BACKGROUND);
-        averageLabel.setOpaque(true);
+        strongestLabel.setFont(AppTheme.BOLD_FONT);
 
-        // Tombol Level Up
+        totalLabel.setForeground(AppTheme.TEXT_COLOR);
+        averageLabel.setForeground(AppTheme.TEXT_COLOR);
+        strongestLabel.setForeground(AppTheme.TEXT_COLOR);
+
         JButton levelUpButton =
             new JButton("Level Up Thor");
 
@@ -81,13 +83,11 @@ public class MainWindow extends JFrame {
 
         levelUpButton.addActionListener(e -> {
 
-            Character thor =
-                manager.findByName("Thor");
+            Character thor = manager.findByName("Thor");
 
             if (thor != null) {
 
                 thor.levelUp();
-
                 refreshData();
 
                 JOptionPane.showMessageDialog(
@@ -97,56 +97,159 @@ public class MainWindow extends JFrame {
             }
         });
 
-        // Panel bawah
-        JPanel bottomPanel = new JPanel(
-            new GridLayout(2, 1, 5, 5)
+        statsPanel.add(totalLabel);
+        statsPanel.add(averageLabel);
+        statsPanel.add(strongestLabel);
+        statsPanel.add(levelUpButton);
+
+        headerPanel.add(titleLabel, BorderLayout.NORTH);
+        headerPanel.add(statsPanel, BorderLayout.SOUTH);
+
+        // =================================
+        // CENTER: DAFTAR KARAKTER
+        // =================================
+
+        characterGrid = new JPanel(
+            new GridLayout(0, 1, 8, 8)
         );
 
-        bottomPanel.setBackground(AppTheme.BACKGROUND);
+        characterGrid.setBackground(AppTheme.BACKGROUND);
 
-        bottomPanel.add(averageLabel);
-        bottomPanel.add(levelUpButton);
+        // Panel pembungkus daftar karakter
+        JPanel characterWrapper = new JPanel(
+            new BorderLayout()
+        );
 
-        // Memasukkan komponen
-        mainPanel.add(
-            titleLabel,
+        characterWrapper.setBackground(AppTheme.BACKGROUND);
+
+        // Grid diletakkan di NORTH pembungkus
+        characterWrapper.add(
+            characterGrid,
             BorderLayout.NORTH
         );
 
-        mainPanel.add(
-            scrollPane,
-            BorderLayout.CENTER
+        JScrollPane scrollPane =
+            new JScrollPane(characterWrapper);
+
+        scrollPane.setPreferredSize(
+            new Dimension(620, 360)
         );
 
-        mainPanel.add(
-            bottomPanel,
-            BorderLayout.SOUTH
+        scrollPane.setBorder(AppTheme.CARD_BORDER);
+
+        scrollPane.getViewport().setBackground(
+            AppTheme.BACKGROUND
         );
+
+        // =================================
+        // EAST: LEGENDA ROLE
+        // =================================
+
+        JPanel legendPanel = new JPanel();
+
+        legendPanel.setLayout(
+            new BoxLayout(
+                legendPanel,
+                BoxLayout.Y_AXIS
+            )
+        );
+
+        legendPanel.setBackground(
+            AppTheme.LEGEND_BACKGROUND
+        );
+
+        legendPanel.setBorder(AppTheme.LEGEND_BORDER);
+
+        JLabel legendTitle = new JLabel("LEGENDA ROLE");
+
+        legendTitle.setFont(AppTheme.BOLD_FONT);
+        legendTitle.setForeground(AppTheme.TEXT_COLOR);
+        legendTitle.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        legendPanel.add(legendTitle);
+        legendPanel.add(Box.createVerticalStrut(12));
+
+        // Legenda dibuat otomatis dari enum
+        for (CharacterType type : CharacterType.values()) {
+
+            JLabel roleLabel = new JLabel(type.toString());
+
+            roleLabel.setFont(AppTheme.NORMAL_FONT);
+            roleLabel.setForeground(AppTheme.TEXT_COLOR);
+            roleLabel.setBackground(AppTheme.colorFor(type));
+            roleLabel.setOpaque(true);
+            roleLabel.setBorder(AppTheme.CARD_BORDER);
+            roleLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+            legendPanel.add(roleLabel);
+            legendPanel.add(Box.createVerticalStrut(10));
+        }
+
+        legendPanel.add(Box.createVerticalGlue());
+
+        // =================================
+        // SOUTH: STATUS BAR
+        // =================================
+
+        JPanel statusPanel = new JPanel(
+            new BorderLayout()
+        );
+
+        statusPanel.setBackground(
+            AppTheme.STATUS_BACKGROUND
+        );
+
+        statusPanel.setBorder(AppTheme.STATUS_BORDER);
+
+        statusLabel = new JLabel(
+            "Aplikasi siap digunakan"
+        );
+
+        statusLabel.setFont(AppTheme.STATUS_FONT);
+        statusLabel.setForeground(AppTheme.TEXT_COLOR);
+
+        JLabel versionLabel = new JLabel("v0.5");
+
+        versionLabel.setFont(AppTheme.BOLD_FONT);
+        versionLabel.setForeground(AppTheme.TEXT_COLOR);
+
+        statusPanel.add(statusLabel, BorderLayout.WEST);
+        statusPanel.add(versionLabel, BorderLayout.EAST);
+
+        // =================================
+        // MENYUSUN LAYOUT UTAMA
+        // =================================
+
+        mainPanel.add(headerPanel, BorderLayout.NORTH);
+        mainPanel.add(scrollPane, BorderLayout.CENTER);
+        mainPanel.add(legendPanel, BorderLayout.EAST);
+        mainPanel.add(statusPanel, BorderLayout.SOUTH);
 
         add(mainPanel);
 
-        // Menampilkan data
         refreshData();
 
-        // Mengatur ukuran berdasarkan komponen
         pack();
 
-        setMinimumSize(new Dimension(600, 450));
+        setMinimumSize(new Dimension(760, 520));
+
         setLocationRelativeTo(null);
         setVisible(true);
     }
 
-    // Memperbarui data karakter
+    // =================================
+    // REFRESH DATA
+    // =================================
+
     public void refreshData() {
 
-        characterPanel.removeAll();
+        characterGrid.removeAll();
 
         ArrayList<Character> characters =
             manager.getAllCharacters();
 
         for (Character character : characters) {
 
-            // Panel kartu karakter
             JPanel card = new JPanel(
                 new BorderLayout()
             );
@@ -156,72 +259,72 @@ public class MainWindow extends JFrame {
             );
 
             card.setBorder(AppTheme.CARD_BORDER);
-
-            // Penting agar warna background tampil
             card.setOpaque(true);
 
-            // Label nama dan informasi
             JLabel characterLabel = new JLabel(
                 character.getName()
-                + " | Type: " + character.getType()
+                + " | Role: " + character.getType()
                 + " | Level: " + character.getLevel()
                 + " | HP: " + character.getHitPoints()
                 + " | Attack: " + character.getAttack()
                 + " | Mana: " + character.getMana()
             );
 
-            // Font default
             characterLabel.setFont(AppTheme.NORMAL_FONT);
             characterLabel.setForeground(AppTheme.TEXT_COLOR);
 
-            // Mini-Challenge:
-            // Level minimal 5 menggunakan warna emas
-            // dan teks tebal
-            if (character.getLevel() >=
-                AppTheme.LEVEL_GOLD_THRESHOLD) {
+            // Level 5 atau lebih menggunakan warna emas
+            if (character.getLevel()
+                >= AppTheme.LEVEL_GOLD_THRESHOLD) {
 
                 characterLabel.setFont(AppTheme.GOLD_FONT);
                 characterLabel.setForeground(AppTheme.GOLD);
             }
 
-            // Properti tambahan 1:
-            // Tooltip berisi detail karakter
             characterLabel.setToolTipText(
                 "Nama: " + character.getName()
-                + " | HP: " + character.getHitPoints()
-                + " | Attack: " + character.getAttack()
-                + " | Mana: " + character.getMana()
+                + " | Role: " + character.getType()
+                + " | Level: " + character.getLevel()
             );
 
-            // Properti tambahan 2:
-            // Karakter level 1 dibuat nonaktif
-            if (character.getLevel() == 1) {
-                characterLabel.setEnabled(false);
-            }
+            card.add(characterLabel, BorderLayout.CENTER);
 
-            card.add(
-                characterLabel,
-                BorderLayout.CENTER
-            );
-
-            characterPanel.add(card);
-
-            // Jarak antar kartu
-            characterPanel.add(
-                Box.createVerticalStrut(8)
-            );
+            // Kartu masuk ke panel grid
+            characterGrid.add(card);
         }
 
         // Memperbarui statistik
-        averageLabel.setText(
-            "Rata-rata Level: "
-            + String.format(
-                "%.2f",
-                manager.getAverageLevel()
-            )
+        totalLabel.setText(
+            "Total Karakter: " + manager.getTotalCharacters()
         );
 
-        characterPanel.revalidate();
-        characterPanel.repaint();
+        averageLabel.setText(
+            "Rata-rata Level: "
+            + String.format("%.2f", manager.getAverageLevel())
+        );
+
+        Character strongest = manager.findStrongest();
+
+        if (strongest != null) {
+
+            strongestLabel.setText(
+                "Terkuat: " + strongest.getName()
+                + " (" + strongest.getAttack() + ")"
+            );
+
+        } else {
+
+            strongestLabel.setText("Terkuat: -");
+        }
+
+        statusLabel.setText(
+            "Aplikasi siap | Total: "
+            + manager.getTotalCharacters()
+            + " karakter"
+        );
+
+        // Memperbarui layout dan tampilan
+        characterGrid.revalidate();
+        characterGrid.repaint();
     }
 }

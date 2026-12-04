@@ -1,22 +1,76 @@
-TP10 / AP13 — Character Manager Sprint #4
-# Theme Application
-Pada Sprint #4, aplikasi Character Manager dikembangkan menggunakan AppTheme.java untuk mengatur warna, font, dan border secara terpusat.
+## TP12 — Character Manager Sprint #5
+### Layout, UI Responsif & Analisis MVC
 
-Warna kartu karakter dibedakan berdasarkan role, yaitu Warrior, Mage, Archer, dan Healer. Karakter dengan level 5 atau lebih ditampilkan menggunakan tulisan berwarna emas dan tebal.
+Pada Sprint #5, aplikasi Character Manager dikembangkan menjadi versi 0.5. Pengembangan berfokus pada penggunaan Layout Manager, tampilan yang dapat menyesuaikan ukuran jendela, serta pemisahan tanggung jawab antara Model dan View.
 
-## Additional Component Properties
-Dua properti tambahan yang diterapkan:
+### 1. Wireframe Tampilan
 
-ToolTipText: Menampilkan informasi nama, role, dan level karakter ketika kursor diarahkan ke kartu karakter.
-setEnabled(): Mengatur status kartu karakter. Karakter level 1 dibuat nonaktif, sedangkan karakter dengan level selain 1 tetap aktif.
-### Before and After Screenshots
-C. Before and After Screenshots
-before (![alt text](<../../../../Screenshot 2026-12-04 152911.png>))
+```text
++-----------------------------------------------------------+
+|                    CHARACTER MANAGER                      |
+|-----------------------------------------------------------|
+| Total Karakter | Rata-rata Level | Terkuat | Level Up Thor |
+|-----------------------------------------------------------|
+|                                      |                    |
+|  DAFTAR KARAKTER                     |    LEGENDA ROLE    |
+|                                      |                    |
+|  Arthur  - WARRIOR - Level 5         |    WARRIOR         |
+|  Merlin  - MAGE    - Level 8         |    MAGE            |
+|  Robin   - ARCHER  - Level 3         |    ARCHER          |
+|  Luna    - HEALER  - Level 4         |    HEALER          |
+|  Thor    - WARRIOR - Level 7         |                    |
+|  Elena   - MAGE    - Level 6         |                    |
+|  Nova    - ARCHER  - Level 2         |                    |
+|  Ares    - HEALER  - Level 9         |                    |
+|                                      |                    |
+|-----------------------------------------------------------|
+| Aplikasi siap | Total: 8 karakter                    v0.5 |
++-----------------------------------------------------------+
+```
 
-After  (![alt text](<../../../../Screenshot 2026-12-04 153137.png>))
+### 2. Screenshot Aplikasi
 
-#### Alasan Penggunaan AppTheme
-Warna dan font diletakkan di dalam AppTheme agar pengaturan tampilan aplikasi terpusat. Dengan demikian, perubahan warna atau font dapat dilakukan tanpa mengubah banyak bagian kode pada MainWindow. Selain itu, pemisahan ini membuat kode lebih rapi dan mudah dipelihara. Character tetap berfokus pada data karakter, bukan pengaturan tampilan antarmuka.
+**A. Tampilan ukuran awal**
 
-##### Google Docs Analysis
-Link analisis MVC TP10: https://docs.google.com/document/d/1T1KHMk4myne4Tzwl3M9aCEUVkKMdojUWbj3zKUaZ6WU/edit?usp=sharing
+![Tampilan ukuran awal](Screenshot 2026-12-04 160802.png)
+
+**B. Tampilan ketika jendela dilebarkan**
+
+![Tampilan jendela dilebarkan](Screenshot 2026-12-04 160802.png)
+
+**C. Tampilan ketika jendela dikecilkan hingga scrollbar terlihat**
+
+![Tampilan scrollbar](Screenshot 2026-12-04 161331.png)
+
+### 3. Pengamatan Resize Jendela
+
+| Kondisi | Prediksi | Hasil Pengamatan |
+|---|---|---|
+| Ukuran awal | Daftar karakter, legenda, statistik, dan status tampil dalam satu jendela | Isi aplikasi tampil sesuai susunan layout |
+| Jendela dilebarkan | Area CENTER mendapatkan ruang lebih luas, sedangkan legenda tetap berada di EAST | Area daftar karakter menjadi lebih lebar |
+| Jendela dikecilkan | Area daftar karakter menjadi lebih sempit dan scrollbar digunakan untuk melihat daftar | Scrollbar dapat digunakan untuk melihat seluruh karakter |
+
+### 4. Struktur Panel dan Layout
+
+Aplikasi menggunakan `BorderLayout` sebagai layout utama yang membagi tampilan menjadi empat wilayah, yaitu NORTH, CENTER, EAST, dan SOUTH. Panel NORTH berisi judul aplikasi dan panel statistik tambahan yang menggunakan `GridLayout` 2x2. Panel CENTER berisi daftar kartu karakter yang disimpan di dalam `JScrollPane`, sedangkan panel EAST berisi legenda role yang disusun menggunakan `BoxLayout` dengan arah vertikal. Panel SOUTH digunakan sebagai status bar yang menampilkan informasi aplikasi di sebelah kiri dan versi v0.5 di sebelah kanan.
+
+Panel statistik menggunakan `GridLayout` 2x2 karena setiap komponen mendapatkan ruang yang teratur dan ukuran yang seragam. Saya tidak memilih `FlowLayout` karena susunan komponen dapat berpindah baris ketika ruang menyempit, sehingga tampilan statistik menjadi kurang konsisten.
+
+Untuk legenda, saya memilih `BoxLayout` dengan arah Y_AXIS karena setiap role perlu ditampilkan secara vertikal. `GridLayout` tidak dipilih untuk legenda karena semua komponen akan dipaksa memiliki ukuran sel yang sama, padahal legenda lebih cocok disusun mengikuti tinggi masing-masing komponennya.
+
+### 5. Fitur yang Ditambahkan
+
+- Menggunakan empat wilayah `BorderLayout`.
+- Menambahkan legenda role secara otomatis berdasarkan `CharacterType.values()`.
+- Menampilkan minimal delapan karakter dengan empat jenis role.
+- Menambahkan panel statistik menggunakan `GridLayout`.
+- Menambahkan status bar dengan informasi di kiri dan versi aplikasi di kanan.
+- Menggunakan `JScrollPane` agar daftar karakter dapat digulir.
+- Mempertahankan package `model` tanpa perubahan.
+
+### 6. Analisis Google Docs
+
+Dokumen analisis Layout dan MVC TP12:
+
+**Link Google Docs:** [https://docs.google.com/document/d/11PWRSlWAvvMJR6cFtaOOtZaZZXmzQyNfZoici7kjeG4/edit?usp=sharing]
+

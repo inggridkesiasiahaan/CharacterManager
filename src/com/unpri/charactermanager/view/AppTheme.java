@@ -34,6 +34,12 @@ public class AppTheme {
     public static final Color HEALER_COLOR =
             new Color(220, 240, 250);
 
+    public static final Color LEGEND_BACKGROUND =
+            new Color(235, 239, 245);
+
+    public static final Color STATUS_BACKGROUND =
+            new Color(230, 235, 242);
+
     // ==============================
     // FONTS
     // ==============================
@@ -50,6 +56,9 @@ public class AppTheme {
     public static final Font GOLD_FONT =
             BOLD_FONT.deriveFont(16f);
 
+    public static final Font STATUS_FONT =
+            new Font("SansSerif", Font.PLAIN, 12);
+
     // ==============================
     // CONSTANTS
     // ==============================
@@ -57,7 +66,7 @@ public class AppTheme {
     public static final int LEVEL_GOLD_THRESHOLD = 5;
 
     // ==============================
-    // BORDER
+    // BORDERS
     // ==============================
 
     public static final Border CARD_BORDER =
@@ -73,6 +82,21 @@ public class AppTheme {
     public static final Border MAIN_BORDER =
             BorderFactory.createEmptyBorder(
                 15, 15, 15, 15
+            );
+
+    public static final Border LEGEND_BORDER =
+            BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(
+                    new Color(215, 220, 228), 1
+                ),
+                BorderFactory.createEmptyBorder(
+                    12, 10, 12, 10
+                )
+            );
+
+    public static final Border STATUS_BORDER =
+            BorderFactory.createEmptyBorder(
+                8, 10, 8, 10
             );
 
     // ==============================
