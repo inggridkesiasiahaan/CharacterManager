@@ -124,7 +124,6 @@ public class Character {
     public boolean isAlive() {
         return hitPoints > 0;
     }
-
     // Method toString
     @Override
     public String toString() {

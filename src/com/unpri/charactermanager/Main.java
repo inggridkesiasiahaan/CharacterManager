@@ -2,7 +2,6 @@ package com.unpri.charactermanager;
 
 import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterType;
-
 public class Main {
 
     public static void main(String[] args) {

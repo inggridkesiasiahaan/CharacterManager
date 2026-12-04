@@ -1,5 +1,4 @@
 # Character Manager — TP3 (Java Visual SIH-6406)
-
 ## Deskripsi
 
 Character Manager adalah program sederhana berbasis Java untuk mengelola karakter game. Program ini menerapkan konsep Object-Oriented Programming (OOP), seperti class, object, constructor, encapsulation, getter, setter, dan method. Program juga memiliki fitur pengelolaan mana dan pemeriksaan status kehidupan karakter.
