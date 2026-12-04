@@ -1,42 +1,22 @@
-# Deskripsi TP8
-TP8 merupakan pengembangan lanjutan dari proyek Character Manager dengan menerapkan konsep Graphical User Interface (GUI) menggunakan Java Swing. Program menampilkan daftar karakter secara dinamis melalui jendela aplikasi serta menyediakan informasi jumlah karakter dan rata-rata level.
+TP10 / AP13 — Character Manager Sprint #4
+# Theme Application
+Pada Sprint #4, aplikasi Character Manager dikembangkan menggunakan AppTheme.java untuk mengatur warna, font, dan border secara terpusat.
 
-## Part A — GUI Character Manager
-Fitur yang dikembangkan:
+Warna kartu karakter dibedakan berdasarkan role, yaitu Warrior, Mage, Archer, dan Healer. Karakter dengan level 5 atau lebih ditampilkan menggunakan tulisan berwarna emas dan tebal.
 
-Membuat jendela aplikasi menggunakan JFrame.
-Menampilkan judul aplikasi Character Manager.
-Menampilkan daftar karakter menggunakan JLabel.
-Menggunakan JPanel untuk mengatur tata letak komponen.
-Menggunakan JScrollPane agar daftar karakter dapat digulir.
-Menampilkan data karakter secara dinamis menggunakan perulangan.
-Menjalankan GUI menggunakan SwingUtilities.invokeLater().
-Part B — Penambahan Karakter dan Statistik
-Program menampilkan enam karakter:
+## Additional Component Properties
+Dua properti tambahan yang diterapkan:
 
-Aragorn — WARRIOR
-Merlin — MAGE
-Legolas — ARCHER
-Luna — HEALER
-Thor — WARRIOR
-Gandalf — MAGE
-Dua karakter baru yang ditambahkan adalah:
+ToolTipText: Menampilkan informasi nama, role, dan level karakter ketika kursor diarahkan ke kartu karakter.
+setEnabled(): Mengatur status kartu karakter. Karakter level 1 dibuat nonaktif, sedangkan karakter dengan level selain 1 tetap aktif.
+### Before and After Screenshots
+C. Before and After Screenshots
+before (![alt text](<../../../../Screenshot 2026-12-04 152911.png>))
 
-Thor: Karakter bertipe WARRIOR dengan level 6.
-Gandalf: Karakter bertipe MAGE dengan level 7.
-Program juga menampilkan jumlah seluruh karakter dan rata-rata level karakter secara otomatis.
+After  (![alt text](<../../../../Screenshot 2026-12-04 153137.png>))
 
-### Screenshot Output TP8
-Screenshot 1 — Sebelum Penambahan Karakter Kedua
-![Screenshot TP8 5 Karakter](Screenshot 2026-12-04 151247.png)
+#### Alasan Penggunaan AppTheme
+Warna dan font diletakkan di dalam AppTheme agar pengaturan tampilan aplikasi terpusat. Dengan demikian, perubahan warna atau font dapat dilakukan tanpa mengubah banyak bagian kode pada MainWindow. Selain itu, pemisahan ini membuat kode lebih rapi dan mudah dipelihara. Character tetap berfokus pada data karakter, bukan pengaturan tampilan antarmuka.
 
-Screenshot 2 — Setelah Penambahan Karakter
-![Screenshot TP8 6 Karakter](Screenshot 2026-12-04 151437.png)
-
-Kedua screenshot memperlihatkan perubahan jumlah karakter dan statistik rata-rata level setelah penambahan karakter.
-
-#### Alur Program dan Konsep MVC
-Alur program dimulai dari Main.java yang membuat data karakter dan mengirimkannya kepada CharacterManager untuk dikelola. Selanjutnya, MainWindow menerima daftar karakter tersebut dan menampilkannya menggunakan komponen Java Swing. CharacterManager berperan sebagai bagian dari Model yang mengelola data karakter, sedangkan MainWindow berperan sebagai View yang bertanggung jawab menampilkan informasi kepada pengguna. Dengan demikian, pengelolaan data dan tampilan program dipisahkan agar struktur aplikasi lebih terorganisasi.
-
-##### Link Google Docs TP8 — Bagian D
-https://docs.google.com/document/d/1M-v6doGdfqnQ0NEMCx8Ey3ILHAQBNoUcCoRtws6SAnQ/edit?usp=sharing
+##### Google Docs Analysis
+Link analisis MVC TP10: https://docs.google.com/document/d/1T1KHMk4myne4Tzwl3M9aCEUVkKMdojUWbj3zKUaZ6WU/edit?usp=sharing
