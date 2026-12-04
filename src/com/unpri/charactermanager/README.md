@@ -1,32 +1,42 @@
-# Deskripsi TP5
-TP5 merupakan pengembangan dari proyek TP3. Pada tahap ini, program dilengkapi dengan fitur pengelolaan data karakter menggunakan ArrayList, analisis level, pencarian berdasarkan tipe, serta pengujian object reference.
+# Deskripsi TP8
+TP8 merupakan pengembangan lanjutan dari proyek Character Manager dengan menerapkan konsep Graphical User Interface (GUI) menggunakan Java Swing. Program menampilkan daftar karakter secara dinamis melalui jendela aplikasi serta menyediakan informasi jumlah karakter dan rata-rata level.
 
-# Fitur TP5
-Part A — Character Manager
-Menambahkan karakter menggunakan addCharacter().
-Mencari karakter berdasarkan nama menggunakan findByName().
-Menghapus karakter menggunakan removeCharacter().
-Menghitung jumlah karakter menggunakan getTotalCharacters().
-Mengembalikan salinan daftar karakter menggunakan getAllCharacters().
-Menggunakan equals() untuk membandingkan karakter berdasarkan nama.
-Menolak penambahan karakter dengan nama duplikat.
-Part B — Analytics
-Menghitung rata-rata level menggunakan getAverageLevel().
-Mencari karakter berdasarkan tipe menggunakan findByType().
-Menggunakan atribut static untuk menghitung jumlah karakter yang berhasil ditambahkan.
-Part C — Fitur Mandiri
-Fitur tambahan yang dibuat adalah findStrongest().
+## Part A — GUI Character Manager
+Fitur yang dikembangkan:
 
-Method ini digunakan untuk mencari karakter dengan nilai attack tertinggi dari seluruh karakter yang tersimpan. Jika daftar karakter kosong, method mengembalikan null.
+Membuat jendela aplikasi menggunakan JFrame.
+Menampilkan judul aplikasi Character Manager.
+Menampilkan daftar karakter menggunakan JLabel.
+Menggunakan JPanel untuk mengatur tata letak komponen.
+Menggunakan JScrollPane agar daftar karakter dapat digulir.
+Menampilkan data karakter secara dinamis menggunakan perulangan.
+Menjalankan GUI menggunakan SwingUtilities.invokeLater().
+Part B — Penambahan Karakter dan Statistik
+Program menampilkan enam karakter:
 
-Fitur ini membantu pengguna mengetahui karakter yang memiliki kekuatan serangan paling tinggi.
+Aragorn — WARRIOR
+Merlin — MAGE
+Legolas — ARCHER
+Luna — HEALER
+Thor — WARRIOR
+Gandalf — MAGE
+Dua karakter baru yang ditambahkan adalah:
 
-# Screenshot Output TP5
-Screenshot 1 — Pengujian CRUD dan Analytics
+Thor: Karakter bertipe WARRIOR dengan level 6.
+Gandalf: Karakter bertipe MAGE dengan level 7.
+Program juga menampilkan jumlah seluruh karakter dan rata-rata level karakter secara otomatis.
 
-![Output TP5 Bagian 1](c:\Users\ASUS\OneDrive\Pictures\Screenshots\Screenshot 2026-12-04 145754.png)
+### Screenshot Output TP8
+Screenshot 1 — Sebelum Penambahan Karakter Kedua
+![Screenshot TP8 5 Karakter](Screenshot 2026-12-04 151247.png)
 
-Screenshot menampilkan hasil pengujian fitur Character Manager TP5, termasuk penambahan karakter, penolakan duplikat, equals, object reference, analytics, findStrongest, defensive copy, dan penghapusan karakter.
+Screenshot 2 — Setelah Penambahan Karakter
+![Screenshot TP8 6 Karakter](Screenshot 2026-12-04 151437.png)
 
-# Link Google Docs TP5 — Bagian D
-https://docs.google.com/document/d/13hSDwnIG8a7Ov0VOPC_eHdDZhg9jHwwUnOaimDDaGIk/edit?usp=sharing
+Kedua screenshot memperlihatkan perubahan jumlah karakter dan statistik rata-rata level setelah penambahan karakter.
+
+#### Alur Program dan Konsep MVC
+Alur program dimulai dari Main.java yang membuat data karakter dan mengirimkannya kepada CharacterManager untuk dikelola. Selanjutnya, MainWindow menerima daftar karakter tersebut dan menampilkannya menggunakan komponen Java Swing. CharacterManager berperan sebagai bagian dari Model yang mengelola data karakter, sedangkan MainWindow berperan sebagai View yang bertanggung jawab menampilkan informasi kepada pengguna. Dengan demikian, pengelolaan data dan tampilan program dipisahkan agar struktur aplikasi lebih terorganisasi.
+
+##### Link Google Docs TP8 — Bagian D
+https://docs.google.com/document/d/1M-v6doGdfqnQ0NEMCx8Ey3ILHAQBNoUcCoRtws6SAnQ/edit?usp=sharing
