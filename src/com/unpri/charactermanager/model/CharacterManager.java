@@ -132,7 +132,6 @@ public class CharacterManager {
                 strongest = character;
             }
         }
-
         return strongest;
     }
 }

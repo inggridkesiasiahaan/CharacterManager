@@ -10,7 +10,6 @@ import javax.swing.SwingUtilities;
 public class Main {
 
     public static void main(String[] args) {
-
         // Membuat CharacterManager
         CharacterManager manager =
             new CharacterManager();

@@ -17,7 +17,6 @@ public class Character {
     public Character(String name, CharacterType type) {
         this(name, type, 1);
     }
-
     public Character(String name, CharacterType type, int level) {
         setName(name);
         setType(type);

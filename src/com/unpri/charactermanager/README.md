@@ -68,19 +68,19 @@ Aturan ini ditempatkan di Model, tepatnya pada class `Character`, menggunakan `I
 
 Masukkan screenshot ketika tombol Tambah Karakter ditekan tanpa mengisi nama.
 
-![Error Nama Kosong]![alt text](image.png)
+![Error Nama Kosong]![![alt text](<Screenshot 2026-12-07 160322.png>))
 
 ### 2. Error Nama Duplikat
 
 Masukkan screenshot ketika pengguna memasukkan nama karakter yang sudah terdaftar.
 
-![Error Nama Duplikat]![alt text](image-1.png)
+![Error Nama Duplikat]![![alt text](<Screenshot 2026-12-07 160309.png>))
 
 ### 3. Karakter Berhasil Ditambahkan
 
 Masukkan screenshot ketika karakter baru berhasil ditambahkan dan muncul dalam daftar karakter.
 
-![Karakter Berhasil Ditambahkan]![alt text](image-2.png)
+![Karakter Berhasil Ditambahkan]![![alt text](<Screenshot 2026-12-07 160348.png>))
 
 ## D. Tabel Pengujian
 

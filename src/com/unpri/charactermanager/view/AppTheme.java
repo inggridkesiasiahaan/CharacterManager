@@ -12,7 +12,6 @@ public class AppTheme {
     // ==============================
     // COLORS
     // ==============================
-
     public static final Color BACKGROUND =
             new Color(245, 247, 250);
 

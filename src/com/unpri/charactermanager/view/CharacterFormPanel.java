@@ -28,7 +28,6 @@ public class CharacterFormPanel extends JPanel {
         CharacterManager manager,
         Runnable onSuccess
     ) {
-
         this.manager = manager;
         this.onSuccess = onSuccess;
 

@@ -12,7 +12,6 @@ import java.util.ArrayList;
 public class MainWindow extends JFrame {
 
     private CharacterManager manager;
-
     private JPanel characterPanel;
 
     private JLabel totalLabel;
