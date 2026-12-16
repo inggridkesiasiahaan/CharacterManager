@@ -24,6 +24,13 @@ Dua karakter baru yang ditambahkan adalah:
 
 Thor: Karakter bertipe WARRIOR dengan level 6.
 Gandalf: Karakter bertipe MAGE dengan level 7.
+### Daftar Karakter Baru & Alasan Pemilihan
+
+1. **Thor (Tipe: `WARRIOR` | Level: `6`)**
+   * **Alasan Pemilihan:** Tipe `WARRIOR` dipilih karena karakter Thor identik dengan pertarungan jarak dekat dan kekuatan fisik yang dominan. Level `6` diberikan sebagai representasi karakter petarung yang sudah berpengalaman, sekaligus untuk menguji perubahan perhitungan rata-rata level saat karakter dengan level menengah-atas ditambahkan ke dalam daftar.
+
+2. **Gandalf (Tipe: `MAGE` | Level: `7`)**
+   * **Alasan Pemilihan:** Tipe `MAGE` dipilih karena karakter Gandalf berperan sebagai penyihir dengan kemampuan serangan jarak jauh berbasis sihir. Level `7` ditetapkan untuk merepresentasikan tingkat penguasaan sihir yang tinggi serta memvariasikan rentang data numerik pada pengujian statistik rata-rata level di `MainWindow`.
 Program juga menampilkan jumlah seluruh karakter dan rata-rata level karakter secara otomatis.
 
 ### Screenshot Output TP8
