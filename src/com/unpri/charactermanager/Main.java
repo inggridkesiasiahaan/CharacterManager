@@ -39,18 +39,13 @@ public class Main {
             "Thor", CharacterType.WARRIOR, 7
         );
 
-        // Karakter tambahan kedua
-        Character character6 = new Character(
-            "Elena", CharacterType.MAGE, 6
-        );
-
         // Menambahkan semua karakter ke manager
         manager.addCharacter(character1);
         manager.addCharacter(character2);
         manager.addCharacter(character3);
         manager.addCharacter(character4);
         manager.addCharacter(character5);
-        manager.addCharacter(character6);
+        
 
         // Menjalankan GUI melalui Event Dispatch Thread
         SwingUtilities.invokeLater(() -> {

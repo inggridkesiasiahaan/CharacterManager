@@ -34,11 +34,8 @@ Gandalf: Karakter bertipe MAGE dengan level 7.
 Program juga menampilkan jumlah seluruh karakter dan rata-rata level karakter secara otomatis.
 
 ### Screenshot Output TP8
-Screenshot 1 — Sebelum Penambahan Karakter Kedua
+Screenshot 1 
 ![Screenshot TP8 5 Karakter](Screenshot 2026-12-04 151247.png)
-
-Screenshot 2 — Setelah Penambahan Karakter
-![Screenshot TP8 6 Karakter](Screenshot 2026-12-04 151437.png)
 
 Kedua screenshot memperlihatkan perubahan jumlah karakter dan statistik rata-rata level setelah penambahan karakter.
 
