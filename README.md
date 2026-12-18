@@ -35,9 +35,14 @@ Program juga menampilkan jumlah seluruh karakter dan rata-rata level karakter se
 
 ### Screenshot Output TP8
 Screenshot 1 
-![Screenshot TP8 5 Karakter](![alt text](image.png))
+![Screenshot TP8 5 Karakter]
+<img width="529" height="391" alt="image" src="https://github.com/user-attachments/assets/231bf23f-fb80-45f9-865e-ce776931ec0d" />
+
+
 Screenshot 2
 (![alt text](image-1.png))
+<img width="960" height="540" alt="Screenshot 2026-12-18 131718" src="https://github.com/user-attachments/assets/d52b99f1-a31b-40a0-bb20-854681bd864b" />
+
 
 Kedua screenshot memperlihatkan perubahan jumlah karakter dan statistik rata-rata level setelah penambahan karakter.
 
