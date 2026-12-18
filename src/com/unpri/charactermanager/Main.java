@@ -16,27 +16,27 @@ public class Main {
 
         // Membuat karakter pertama
         Character character1 = new Character(
-            "Arthur", CharacterType.WARRIOR, 5
+            "Arthur", CharacterType.WARRIOR, 15
         );
 
         // Membuat karakter kedua
         Character character2 = new Character(
-            "Merlin", CharacterType.MAGE, 8
+            "Merlin", CharacterType.MAGE, 16
         );
 
         // Membuat karakter ketiga
         Character character3 = new Character(
-            "Robin", CharacterType.ARCHER, 3
+            "Robin", CharacterType.ARCHER, 19
         );
 
         // Membuat karakter keempat
         Character character4 = new Character(
-            "Luna", CharacterType.HEALER, 4
+            "Luna", CharacterType.HEALER, 18
         );
 
         // Karakter tambahan pertama
         Character character5 = new Character(
-            "Thor", CharacterType.WARRIOR, 7
+            "Thor", CharacterType.WARRIOR, 17
         );
 
         // Menambahkan semua karakter ke manager

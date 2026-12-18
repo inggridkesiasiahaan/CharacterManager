@@ -35,7 +35,9 @@ Program juga menampilkan jumlah seluruh karakter dan rata-rata level karakter se
 
 ### Screenshot Output TP8
 Screenshot 1 
-![Screenshot TP8 5 Karakter](Screenshot 2026-12-04 151247.png)
+![Screenshot TP8 5 Karakter](![alt text](image.png))
+Screenshot 2
+(![alt text](image-1.png))
 
 Kedua screenshot memperlihatkan perubahan jumlah karakter dan statistik rata-rata level setelah penambahan karakter.
 
@@ -43,4 +45,4 @@ Kedua screenshot memperlihatkan perubahan jumlah karakter dan statistik rata-rat
 Alur program dimulai dari Main.java yang membuat data karakter dan mengirimkannya kepada CharacterManager untuk dikelola. Selanjutnya, MainWindow menerima daftar karakter tersebut dan menampilkannya menggunakan komponen Java Swing. CharacterManager berperan sebagai bagian dari Model yang mengelola data karakter, sedangkan MainWindow berperan sebagai View yang bertanggung jawab menampilkan informasi kepada pengguna. Dengan demikian, pengelolaan data dan tampilan program dipisahkan agar struktur aplikasi lebih terorganisasi.
 
 ##### Link Google Docs TP8 — Bagian D
-https://docs.google.com/document/d/1M-v6doGdfqnQ0NEMCx8Ey3ILHAQBNoUcCoRtws6SAnQ/edit?usp=sharing
+https://docs.google.com/document/d/11Oy82w5c50I1uu7vx7Kujs9Vy62RqAsyqo7NkW_po4Q/edit?usp=sharing
